@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRASA — Cardápio Digital · Demonstração Ascensão</title>
+<meta name="description" content="Cardápio digital premium: escolha, monte o pedido e envie pelo WhatsApp em menos de um minuto. Demonstração da Ascensão Empreendedora com restaurante fictício.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar">
+  <span><strong>Demonstração</strong> Ascensão Empreendedora · restaurante fictício, nenhum pedido é enviado</span>
+  <a href="../">Quero um assim →</a>
+</div>
+
+<header class="hero">
+  <nav class="top">
+    <span class="brand" id="brandName">B R A S A</span>
+    <span class="top-note" id="brandNote">Cozinha contemporânea · Recife</span>
+    <button class="cart-btn" id="openCartTop" type="button">Pedido <span class="cart-count" id="cartCountTop">0</span></button>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Cardápio digital · peça pelo WhatsApp</p>
+      <h1>Fogo baixo,<br><em>sabor alto.</em></h1>
+      <p class="sub">Escolha os pratos, monte o pedido e envie em menos de um minuto — sem aplicativo, sem cadastro, sem comissão de marketplace.</p>
+      <div class="hero-meta">
+        <span class="status" id="openStatus">● Verificando horário…</span>
+        <span id="metaTime"></span>
+        <span id="metaFee"></span>
+      </div>
+      <a class="hero-cta" href="#cardapio">Ver o cardápio ↓</a>
+    </div>
+    <figure class="hero-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="Salão de restaurante elegante com mesas postas e luz quente" onerror="this.parentElement.classList.add('no-img');this.remove()">
+      <figcaption id="heroCaption">Boa Viagem · Recife — PE</figcaption>
+    </figure>
+  </div>
+  <p class="promo" id="promoBar"></p>
+</header>
+
+<main id="cardapio">
+  <div class="toolbar">
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Buscar prato, ingrediente…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="tablist" aria-label="Categorias"></div>
+  </div>
+
+  <section id="menuList" aria-live="polite"></section>
+  <p class="empty" id="emptyState" hidden>Nenhum prato encontrado. Tente outra busca ou categoria.</p>
+
+  <section class="how">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Do QR Code ao WhatsApp,<br><em>sem fricção.</em></h2>
+    <ol class="steps">
+      <li><span>01</span><div><strong>Aponte a câmera</strong><p>QR Code na mesa, no balcão ou no Instagram. Abre direto no navegador.</p></div></li>
+      <li><span>02</span><div><strong>Monte o pedido</strong><p>Adicionais, ponto da carne, observações e total calculado na hora.</p></div></li>
+      <li><span>03</span><div><strong>Envie pelo WhatsApp</strong><p>O pedido chega organizado no número do restaurante — nome, itens, endereço e pagamento.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="info">
+    <div>
+      <p class="eyebrow">Visite</p>
+      <h2 id="infoName">BRASA</h2>
+      <p id="infoAddr"></p>
+      <p id="infoHours"></p>
+      <p id="infoInsta"></p>
+    </div>
+    <div class="info-cta">
+      <p>Este cardápio é uma demonstração reutilizável da <strong>Ascensão Empreendedora</strong>. Trocamos nome, fotos, preços e WhatsApp pelo do seu restaurante.</p>
+      <a class="hero-cta light" href="../">Conhecer a Ascensão →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>BRASA · restaurante fictício para demonstração</span>
+  <span>Cardápio digital por <a href="../">Ascensão Empreendedora</a></span>
+</footer>
+
+<!-- Barra fixa do pedido (mobile/desktop) -->
+<button class="cart-bar" id="cartBar" type="button" hidden>
+  <span id="cartBarLabel">Ver pedido</span><strong id="cartBarTotal">R$ 0,00</strong>
+</button>
+
+<!-- Modal do item -->
+<div class="overlay" id="itemOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemName">
+    <button class="close" data-close type="button" aria-label="Fechar">×</button>
+    <figure class="sheet-img" id="itemFigure"><img id="itemImg" alt=""></figure>
+    <div class="sheet-body">
+      <p class="eyebrow" id="itemCat"></p>
+      <h3 id="itemName"></h3>
+      <p class="sheet-desc" id="itemDesc"></p>
+      <div id="itemExtras"></div>
+      <label class="field">Observação
+        <input id="itemNote" type="text" placeholder="Ex.: ponto da carne, sem coentro…">
+      </label>
+      <div class="sheet-foot">
+        <div class="qty">
+          <button type="button" id="qtyMinus" aria-label="Diminuir">−</button>
+          <span id="qtyVal">1</span>
+          <button type="button" id="qtyPlus" aria-label="Aumentar">+</button>
+        </div>
+        <button class="primary" id="addItem" type="button">Adicionar · <span id="addTotal"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gaveta do pedido -->
+<div class="overlay" id="cartOverlay" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Seu pedido">
+    <button class="close" data-close type="button" aria-label="Fechar">×</button>
+    <p class="eyebrow">Seu pedido</p>
+    <h3>Revisar e enviar</h3>
+    <div id="cartItems"></div>
+    <p class="empty" id="cartEmpty">Seu pedido está vazio. Escolha um prato no cardápio.</p>
+
+    <div id="checkoutForm">
+      <div class="segmented" role="group" aria-label="Forma de recebimento">
+        <button type="button" data-mode="entrega" class="active">Entrega</button>
+        <button type="button" data-mode="retirada">Retirada</button>
+      </div>
+      <label class="field">Seu nome<input id="custName" type="text" placeholder="Como te chamamos?" autocomplete="name"></label>
+      <label class="field" id="addrField">Endereço de entrega<input id="custAddr" type="text" placeholder="Rua, número, bairro, complemento" autocomplete="street-address"></label>
+      <label class="field">Pagamento
+        <select id="payMethod">
+          <option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option>
+        </select>
+      </label>
+      <label class="field" id="changeField" hidden>Troco para quanto?<input id="custChange" type="text" inputmode="decimal" placeholder="Ex.: 100"></label>
+      <label class="field">Observação do pedido<input id="orderNote" type="text" placeholder="Ex.: campainha quebrada, ligar ao chegar…"></label>
+
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="tSub">R$ 0,00</dd></div>
+        <div><dt id="tFeeLabel">Entrega</dt><dd id="tFee">R$ 0,00</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="tTotal">R$ 0,00</dd></div>
+      </dl>
+      <p class="min-note" id="minNote"></p>
+      <button class="primary wide" id="sendOrder" type="button">Enviar pedido pelo WhatsApp</button>
+      <p class="demo-note" id="demoNote" hidden>Modo demonstração: ao enviar, você vê a prévia da mensagem. Nada é enviado para nenhum número.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Prévia da mensagem (modo demo) -->
+<div class="overlay" id="previewOverlay" hidden>
+  <div class="sheet narrow" role="dialog" aria-modal="true" aria-label="Prévia da mensagem">
+    <button class="close" data-close type="button" aria-label="Fechar">×</button>
+    <div class="sheet-body">
+      <p class="eyebrow">Prévia · demonstração</p>
+      <h3>É assim que o pedido<br><em>chega no WhatsApp</em></h3>
+      <pre id="previewText"></pre>
+      <button class="primary wide" id="copyPreview" type="button">Copiar mensagem</button>
+      <p class="demo-note">No restaurante real, este botão abre o WhatsApp do estabelecimento já com a mensagem preenchida.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
