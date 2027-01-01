@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Eu Melhorado 2027 — Ascensão Empreendedora</title>
+<meta name="description" content="Sua meta de 2027 lida e transformada em missão diária: plano progressivo, check-in, adaptação e progresso, direto no seu aparelho.">
+<meta name="theme-color" content="#07142e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307142e'/%3E%3Cpath d='M14 44 L32 18 L50 44' stroke='%23c9a24b' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brand-home" aria-label="Meu Eu Melhorado 2027 — início">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 44 L32 18 L50 44" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="brand-text">Meu Eu Melhorado <em>2027</em></span>
+  </a>
+  <span class="brand-sub">Ascensão Empreendedora</span>
+</header>
+
+<main id="app" class="app" aria-live="polite"></main>
+
+<nav id="tabbar" class="tabbar" hidden aria-label="Navegação principal">
+  <button data-view="hoje" class="tab is-active"><span class="tab-ico">◎</span>Hoje</button>
+  <button data-view="semana" class="tab"><span class="tab-ico">▦</span>Semana</button>
+  <button data-view="progresso" class="tab"><span class="tab-ico">↗</span>Progresso</button>
+  <button data-view="metas" class="tab"><span class="tab-ico">◆</span>Metas</button>
+  <button data-view="guia" class="tab"><span class="tab-ico">☰</span>Guia</button>
+  <span class="tab-indicator" aria-hidden="true"></span>
+</nav>
+
+<footer class="footer">
+  <p class="footer-brand">Meu Eu Melhorado 2027 · Ascensão Empreendedora</p>
+  <p class="footer-note">Seu plano e seus check-ins ficam salvos apenas neste aparelho. Este produto organiza sua rotina e não promete resultado médico, esportivo ou financeiro.</p>
+  <nav class="footer-links" aria-label="Páginas legais">
+    <a href="privacidade.html">Privacidade</a>
+    <a href="termos.html">Termos de uso</a>
+    <a href="reembolso.html">Reembolso e garantia</a>
+  </nav>
+  <p class="footer-note">Suporte: pelo canal de atendimento da Ascensão Empreendedora informado na sua compra.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="modal-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
